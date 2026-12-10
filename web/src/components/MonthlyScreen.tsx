@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { format, addMonths, subMonths, getDaysInMonth, startOfMonth } from 'date-fns'
 import { ja } from 'date-fns/locale'
-import { TIMINGS, timingLabel, type Timing } from '@/lib/constants'
+import { QUICK_TIME_LEGEND, TIMINGS, timingLabel, type Timing } from '@/lib/constants'
 import type { MedicationRecord } from '@/types'
 
 export default function MonthlyScreen() {
@@ -178,6 +178,7 @@ export default function MonthlyScreen() {
           <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
             <div className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500" tabIndex={0}>
               <table className="w-full text-sm">
+                <caption className="px-3 py-2 text-left text-sm text-gray-600 dark:text-gray-400">{QUICK_TIME_LEGEND}</caption>
                 <thead>
                   <tr className="bg-indigo-700 dark:bg-indigo-900 text-white">
                     <th className="px-3 py-3 text-left font-medium w-20">日付</th>

@@ -1,3 +1,5 @@
+export const QUICK_TIME_LEGEND = '簡易入力では、ボタンに表示された時刻が記録されます。'
+
 export const DEFAULT_REMINDER_SCHEDULE = [
   { timing: '朝', time: '08:00' },
   { timing: '昼', time: '12:00' },
