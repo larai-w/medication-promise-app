@@ -1,6 +1,6 @@
 import { format, parseISO } from 'date-fns'
 import { ja } from 'date-fns/locale'
-import { timingLabel } from '@/lib/constants'
+import { QUICK_TIME_LEGEND, timingLabel } from '@/lib/constants'
 import type { MedicationRecord } from '@/types'
 
 interface Props {
@@ -28,6 +28,7 @@ export default function RecentList({ records }: Props) {
 
   return (
     <div className="space-y-3">
+      <p className="text-sm text-gray-600 dark:text-gray-400">{QUICK_TIME_LEGEND}</p>
       {dates.map(date => (
         <div key={date} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
           <div className="px-4 py-2 bg-gray-50 dark:bg-gray-800/80 border-b border-gray-200 dark:border-gray-700">
