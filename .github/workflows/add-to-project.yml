@@ -20,7 +20,10 @@ jobs:
     steps:
       # Skip while PROJECTS_TOKEN is unset, so this does not fail every time and
       # send mail. It switches on by itself once the token is set.
+      # continue-on-error: an expired token (Bad credentials) must not fail the
+      # run and send mail either; the board is a convenience, not a gate.
       - if: env.PROJECTS_TOKEN != ''
+        continue-on-error: true
         uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # v2
         with:
           project-url: ${{ vars.PROJECT_URL }}
