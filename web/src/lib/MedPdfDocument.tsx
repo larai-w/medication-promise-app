@@ -1,7 +1,7 @@
 import React from 'react'
 import { Document, Page, View, Text, StyleSheet, Font } from '@react-pdf/renderer'
 import path from 'path'
-import { TIMINGS, timingLabel, type Timing } from '@/lib/constants'
+import { QUICK_TIME_LEGEND, TIMINGS, timingLabel, type Timing } from '@/lib/constants'
 import type { DailyCondition, MedicationRecord } from '@/types'
 
 Font.register({
@@ -61,6 +61,7 @@ export default function MedPdfDocument({ records, yearMonth, daysInMonth, condit
     <Document title={`服薬記録_${yearMonth}`} language="ja">
       <Page size="A4" style={s.page}>
         <Text style={s.title}>服薬記録 — {year}年{month}月</Text>
+        <Text style={s.subtitle}>{QUICK_TIME_LEGEND}</Text>
         <Text style={s.subtitle}>出力日: {new Date().toLocaleDateString('ja-JP')}</Text>
 
         <View style={s.table}>
